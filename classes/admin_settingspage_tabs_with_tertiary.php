@@ -144,6 +144,11 @@ class admin_settingspage_tabs_with_tertiary extends \theme_boost_admin_settingsp
             get_string('configtitleaccessibility', 'theme_boost_union', null, true)
         );
 
+        // XTEC ************ AFEGIT - Show the links to these pages only to xtecadmin.
+        // 2026.11.10 @aginard
+        if (get_protected_agora()) {
+        // ************ FI
+
         $this->add_tertiary_item(
             new \core\url('/theme/boost_union/flavours/overview.php'),
             get_string('configtitleflavours', 'theme_boost_union', null, true)
@@ -163,6 +168,11 @@ class admin_settingspage_tabs_with_tertiary extends \theme_boost_admin_settingsp
             new \core\url('/theme/boost_union/recommendations/overview.php'),
             get_string('recommendations', 'theme_boost_union', null, true)
         );
+
+        // XTEC ************ AFEGIT - Show the links to these pages only to xtecadmin.
+        // 2026.11.10 @aginard
+        }
+        // ************ FI
 
         // Then, add navigation items for all Boost Union Child themes.
         // Use a static variable here as we do not want to search for such plugins more than once, even if the function

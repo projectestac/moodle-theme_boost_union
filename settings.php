@@ -43,11 +43,26 @@ use theme_boost_union\snippets;
 use core\di;
 use core\hook\manager as hook_manager;
 
-// XTEC ************ AFEGIT - Allow access only to xtecadmin.
-// 2025.07.18 @aginard
-if (!get_protected_agora()) {
-    return;
-}
+// XTEC ************ AFEGIT - Show all the settings to xtecadmin and only a subset of them to the rest of the users.
+// 2026.11.10 @aginard
+$xtecfullaccess = get_protected_agora();
+
+/**
+ * Remove from a tab all the settings and headings that are not in the list, unless the user has full access.
+ *
+ * @param admin_settingpage $tab The tab to filter.
+ * @param array $visible Names of the settings and headings to keep (without the plugin prefix).
+ */
+$xtecfiltertab = static function (admin_settingpage $tab, array $visible) use ($xtecfullaccess): void {
+    if ($xtecfullaccess) {
+        return;
+    }
+    foreach (array_keys((array)$tab->settings) as $key) {
+        if (!in_array(substr($key, strlen('theme_boost_union')), $visible, true)) {
+            unset($tab->settings->{$key});
+        }
+    }
+};
 // ************ FI
 
 if ($hassiteconfig || has_capability('theme/boost_union:configure', context_system::instance())) {
@@ -141,7 +156,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             new core\url('/theme/boost_union/flavours/overview.php'),
             'theme/boost_union:configure'
         );
+        // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $ADMIN->add('theme_boost_union', $flavourspage);
+        }
+        // ************ ORIGINAL
+        /*
         $ADMIN->add('theme_boost_union', $flavourspage);
+        */
+        // ************ FI
 
         // Create SCSS snippets settings page as external page
         // (and allow users with the theme/boost_union:configure capability to access it).
@@ -151,7 +175,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             new core\url('/theme/boost_union/snippets/overview.php'),
             'theme/boost_union:configure'
         );
+        // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $ADMIN->add('theme_boost_union', $snippetspage);
+        }
+        // ************ ORIGINAL
+        /*
         $ADMIN->add('theme_boost_union', $snippetspage);
+        */
+        // ************ FI
 
         // Create Smart Menus settings page as external page.
         // (and allow users with the theme/boost_union:configure capability to access it).
@@ -161,7 +194,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             new core\url('/theme/boost_union/smartmenus/menus.php'),
             'theme/boost_union:configure'
         );
+        // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $ADMIN->add('theme_boost_union', $smartmenuspage);
+        }
+        // ************ ORIGINAL
+        /*
         $ADMIN->add('theme_boost_union', $smartmenuspage);
+        */
+        // ************ FI
 
         // Create Recommendations settings page as external page.
         // (and allow users with the theme/boost_union:configure capability to access it).
@@ -171,7 +213,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             new core\url('/theme/boost_union/recommendations/overview.php'),
             'theme/boost_union:configure'
         );
+        // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $ADMIN->add('theme_boost_union', $recommendationspage);
+        }
+        // ************ ORIGINAL
+        /*
         $ADMIN->add('theme_boost_union', $recommendationspage);
+        */
+        // ************ FI
 
         // Create full settings page structure.
     } else if ($ADMIN->fulltree) {
@@ -289,7 +340,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
             $tab->add($setting);
 
             // Add tab to settings page.
+            // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+            // 2026.11.10 @aginard
+            if ($xtecfullaccess) {
+                $page->add($tab);
+            }
+            // ************ ORIGINAL
+            /*
             $page->add($tab);
+            */
+            // ************ FI
         }
 
         // Tab: SCSS.
@@ -486,7 +546,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         );
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Page.
@@ -541,7 +610,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Site branding.
@@ -834,6 +912,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         );
 
         // Add tab to settings page.
+        // XTEC ************ AFEGIT - Show only some settings of this tab to users other than xtecadmin.
+        // 2026.11.10 @aginard
+        $xtecfiltertab($tab, [
+            'logosheading',
+            'logo',
+            'logocompact',
+            'faviconheading',
+            'favicon',
+        ]);
+        // ************ FI
         $page->add($tab);
 
 
@@ -986,7 +1074,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         }
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Calendar branding.
@@ -1062,7 +1159,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Login page.
@@ -2294,6 +2400,15 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ AFEGIT - Show only some settings of this tab to users other than xtecadmin.
+        // 2026.11.10 @aginard
+        $xtecfiltertab($tab, [
+            'loginbackgroundimagesheading',
+            'loginbackgroundimage',
+            'loginbackgroundimageposition',
+            'loginbackgroundimagetext',
+        ]);
+        // ************ FI
         $page->add($tab);
 
 
@@ -3092,7 +3207,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         }
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Resources.
@@ -3196,7 +3320,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         }
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: H5P.
@@ -3354,7 +3487,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         }
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
         // Add settings page to the admin settings category.
         $ADMIN->add('theme_boost_union', $page);
@@ -3568,7 +3710,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Blocks.
@@ -3831,7 +3982,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Page layouts.
@@ -3855,7 +4015,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
 
         // Tab: Links.
@@ -3992,7 +4161,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $tab->add($setting);
 
         // Add tab to settings page.
+        // XTEC ************ MODIFICAT - Show this tab only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $page->add($tab);
+        }
+        // ************ ORIGINAL
+        /*
         $page->add($tab);
+        */
+        // ************ FI
 
         // Add settings page to the admin settings category.
         $ADMIN->add('theme_boost_union', $page);
@@ -4342,6 +4520,15 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         );
 
         // Add tab to settings page.
+        // XTEC ************ AFEGIT - Show only some settings of this tab to users other than xtecadmin.
+        // 2026.11.10 @aginard
+        $xtecfiltertab($tab, [
+            'footnoteheading',
+            'footnote',
+            'footerheading',
+            'enablefooterbutton',
+        ]);
+        // ************ FI
         $page->add($tab);
 
 
@@ -5940,7 +6127,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
         $page->add($tab);
 
         // Add settings page to the admin settings category.
+        // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+        // 2026.11.10 @aginard
+        if ($xtecfullaccess) {
+            $ADMIN->add('theme_boost_union', $page);
+        }
+        // ************ ORIGINAL
+        /*
         $ADMIN->add('theme_boost_union', $page);
+        */
+        // ************ FI
 
         // If we are on MWP (regardless if the extension is present).
         if (\theme_boost_union\local\mwp::core_present() == true) {
@@ -5952,7 +6148,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 new core\url('/theme/boost_union/smartmenus/menus.php'),
                 'theme/boost_union:configure'
             );
+            // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+            // 2026.11.10 @aginard
+            if ($xtecfullaccess) {
+                $ADMIN->add('theme_boost_union', $smartmenuspage);
+            }
+            // ************ ORIGINAL
+            /*
             $ADMIN->add('theme_boost_union', $smartmenuspage);
+            */
+            // ************ FI
 
             $recommendationspage = new admin_externalpage(
                 'theme_boost_union_recommendations',
@@ -5960,7 +6165,16 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
                 new core\url('/theme/boost_union/recommendations/overview.php'),
                 'theme/boost_union:configure'
             );
+            // XTEC ************ MODIFICAT - Show this page only to xtecadmin.
+            // 2026.11.10 @aginard
+            if ($xtecfullaccess) {
+                $ADMIN->add('theme_boost_union', $recommendationspage);
+            }
+            // ************ ORIGINAL
+            /*
             $ADMIN->add('theme_boost_union', $recommendationspage);
+            */
+            // ************ FI
         }
     }
 

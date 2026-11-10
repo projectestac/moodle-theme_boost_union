@@ -62,6 +62,11 @@ if (\theme_boost_union\local\mwp::core_present() == true) {
     admin_externalpage_setup('theme_boost_union_snippets_overview');
 }
 
+// XTEC ************ AFEGIT - Allow access only to xtecadmin.
+// 2026.11.10 @aginard
+require_xtecadmin(true);
+// ************ FI
+
 // Prepare the page (to make sure that all necessary information is already set even if we just handle the actions as a start).
 $PAGE->set_context($context);
 $PAGE->set_url(new \core\url('/theme/boost_union/snippets/overview.php'));

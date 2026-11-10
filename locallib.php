@@ -2884,6 +2884,13 @@ function theme_boost_union_recommendations_alert() {
         return '';
     }
 
+    // XTEC ************ AFEGIT - Show the alert only to xtecadmin, as the recommendations page is only available to xtecadmin.
+    // 2026.11.10 @aginard
+    if (!get_protected_agora()) {
+        return '';
+    }
+    // ************ FI
+
     // Check if a recommendation needs attention. If not, return directly.
     if (!\theme_boost_union\recommendation\manager::has_recommendations_needing_attention()) {
         return '';

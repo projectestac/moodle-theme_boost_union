@@ -47,6 +47,11 @@ require_login();
 require_sesskey();
 require_capability('theme/boost_union:configure', $context);
 
+// XTEC ************ AFEGIT - Allow access only to xtecadmin.
+// 2026.11.10 @aginard
+require_xtecadmin(true);
+// ************ FI
+
 // Verify the existence of the menu and menu item.
 if ($menuid == null && $id !== null) {
     // Verify the menu item exists. Get the menu from item id.

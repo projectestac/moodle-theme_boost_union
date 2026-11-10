@@ -42,6 +42,11 @@ require_login();
 require_sesskey();
 require_capability('theme/boost_union:configure', $context);
 
+// XTEC ************ AFEGIT - Allow access only to xtecadmin.
+// 2026.11.10 @aginard
+require_xtecadmin(true);
+// ************ FI
+
 // Prepare the page.
 $PAGE->set_context($context);
 $PAGE->set_url(new core\url('/theme/boost_union/smartmenus/edit.php', ['id' => $id, 'sesskey' => sesskey()]));

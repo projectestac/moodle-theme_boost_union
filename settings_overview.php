@@ -85,6 +85,11 @@ $templatecontext['cards'][] = [
     'btn' => 'primary',
     'url' => new \core\url('/admin/settings.php', ['section' => 'theme_boost_union_accessibility']),
 ];
+// XTEC ************ AFEGIT - Show the cards of these pages only to xtecadmin.
+// 2026.11.10 @aginard
+if (get_protected_agora()) {
+// ************ FI
+
 $templatecontext['cards'][] = [
     'label' => get_string('configtitleflavours', 'theme_boost_union'),
     'desc' => get_string('settingsoverview_flavours_desc', 'theme_boost_union'),
@@ -104,6 +109,11 @@ $templatecontext['cards'][] = [
     'url' => new \core\url('/theme/boost_union/smartmenus/menus.php'),
 ];
 
+// XTEC ************ AFEGIT - Show the cards of these pages only to xtecadmin.
+// 2026.11.10 @aginard
+}
+// ************ FI
+
 // Then, add additional cards from Boost Union Child themes.
 $pluginsfunction = get_plugins_with_function('extend_busettingsoverview', 'lib.php');
 foreach ($pluginsfunction as $plugintype => $plugins) {
@@ -118,12 +128,22 @@ foreach ($pluginsfunction as $plugintype => $plugins) {
 }
 
 // Finally, add the category overview card.
+// XTEC ************ AFEGIT - Show the card of all the settings on one page only to xtecadmin.
+// 2026.11.10 @aginard
+if (get_protected_agora()) {
+// ************ FI
+
 $templatecontext['cards'][] = [
     'label' => get_string('settingsoverview_all', 'theme_boost_union'),
     'desc' => get_string('settingsoverview_all_desc', 'theme_boost_union'),
     'btn' => 'secondary',
     'url' => new \core\url('/admin/category.php', ['category' => 'theme_boost_union']),
 ];
+
+// XTEC ************ AFEGIT - Show the card of all the settings on one page only to xtecadmin.
+// 2026.11.10 @aginard
+}
+// ************ FI
 
 // Render template.
 echo $OUTPUT->render_from_template('theme_boost_union/settings-overview', $templatecontext);

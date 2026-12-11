@@ -35,6 +35,12 @@ function xmldb_theme_boost_union_upgrade($oldversion) {
 
     $dbman = $DB->get_manager();
 
+    // XTEC ************ AFEGIT - Load the theme's lib.php, as some upgrade steps use the constants defined in it and it is
+    // only loaded automatically when Boost Union is the active theme (in Àgora, the active theme is xtecboost)
+    // 2026.12.11 @aginard
+    require_once $CFG->dirroot . '/theme/boost_union/lib.php';
+    // ************ FI
+
     if ($oldversion < 2022080916) {
         // Define table theme_boost_union_flavours to be created.
         $table = new xmldb_table('theme_boost_union_flavours');
